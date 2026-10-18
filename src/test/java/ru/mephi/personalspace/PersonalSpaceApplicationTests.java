@@ -1,4 +1,4 @@
-package org.example.personalspace;
+package ru.mephi.personalspace;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
