@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Personal Space</title>
+    <link rel="stylesheet" th:href="@{/css/space.css}">
+</head>
+<body>
+<main class="shell">
+    <header class="site-header"><a th:href="@{/}">Personal Space</a></header>
+    <section class="panel hero">
+        <p class="eyebrow">ВАШЕ ПРОСТРАНСТВО В ИНТЕРНЕТЕ</p>
+        <h1>Расскажите о себе.</h1>
+        <p>Профили, проекты и ссылки — в одном месте.</p>
+        <a class="button" th:href="@{/u/demo}">Посмотреть демо-профиль</a>
+    </section>
+</main>
+</body>
+</html>
