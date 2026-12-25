@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+    <title>Редактор | Personal Space</title>
+    <link rel="stylesheet" th:href="@{/css/space.css}">
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+    <link rel="stylesheet" th:href="@{/css/editor.css}">
+</head>
+<body>
+<main class="shell editor-shell" th:data-editable="${draft.editable}" th:data-heartbeat="@{/editor/heartbeat}">
+    <header class="site-header navigation">
+        <a th:href="@{/}">Personal Space</a>
+        <form method="post" th:action="@{/logout}"><button type="submit" class="secondary-button">Выйти</button></form>
+    </header>
+    <section class="panel editor-intro">
+        <p class="eyebrow">ВАШЕ ПРОСТРАНСТВО</p>
+        <h1 th:text="'@' + ${draft.username}"></h1>
+        <p th:text="${draft.published} ? '● Опубликован' : '○ Черновик'"></p>
+        <div class="actions">
+            <a class="secondary-button" th:href="@{/editor/preview}">Предпросмотр</a>
+            <a class="secondary-button" th:href="@{/u/{username}(username=${draft.username})}">Публичная ссылка</a>
+            <form th:unless="${draft.editable}" method="post" th:action="@{/editor/start}">
+                <button class="button" type="submit">Начать редактирование</button>
+            </form>
+            <form th:if="${draft.editable}" method="post" th:action="@{/editor/stop}">
+                <button class="secondary-button" type="submit">Завершить редактирование</button>
+            </form>
+        </div>
+    </section>
+    <p class="form-error" th:if="${error}" th:text="${error}"></p>
+    <p class="form-message" th:if="${message}" th:text="${message}"></p>
+    <p class="form-message" th:unless="${draft.editable}">Чтобы редактировать профиль, нажмите «Начать редактирование». Только один сеанс может редактировать его одновременно.</p>
+
+    <div th:if="${draft.editable}" class="editor-grid">
+        <section class="panel editor-section">
+            <h2>Профиль и оформление</h2>
+            <form class="editor-form" method="post" enctype="multipart/form-data" th:action="@{/editor/profile}">
+                <label>Имя<input name="name" maxlength="100" th:value="${draft.displayName}" placeholder="Как вас представить?"></label>
+                <label>Описание<textarea name="description" rows="4" maxlength="10000" th:text="${draft.description}"></textarea></label>
+                <div class="field-pair">
+                    <label>Тема<select name="theme"><option th:each="theme : ${themes}" th:value="${theme.name()}" th:selected="${theme.name() == draft.theme}" th:text="${theme.name()}"></option></select></label>
+                    <label>Основной цвет<input name="color" type="color" th:value="${draft.accentColor}"></label>
+                </div>
+                <div class="field-pair">
+                    <div class="media-field">
+                        <img class="editor-avatar" th:if="${draft.avatarData != null}" th:src="${draft.avatarData}" alt="Аватар">
+                        <label>Аватар<input type="file" name="avatar" accept="image/png,image/jpeg"></label>
+                        <label class="inline-label"><input type="checkbox" name="removeAvatar" value="true">Удалить аватар</label>
+                    </div>
+                    <div class="media-field">
+                        <img class="editor-cover" th:if="${draft.coverData != null}" th:src="${draft.coverData}" alt="Обложка">
+                        <label>Обложка<input type="file" name="cover" accept="image/png,image/jpeg"></label>
+                        <label class="inline-label"><input type="checkbox" name="removeCover" value="true">Удалить обложку</label>
+                    </div>
+                </div>
+                <button class="button" type="submit">Сохранить профиль</button>
+            </form>
+        </section>
+        <section class="panel editor-section">
+            <h2>Вкладки и содержимое</h2>
+            <form class="inline-form" method="post" th:action="@{/editor/tabs}">
+                <input name="title" placeholder="Например, Мои проекты" required maxlength="100">
+                <button type="submit" class="button">Добавить вкладку</button>
+            </form>
+            <p class="empty" th:if="${draft.tabs.isEmpty()}">Добавьте первую вкладку.</p>
+            <article class="tab-editor" th:each="tab : ${draft.tabs}">
+                <div class="navigation">
+                    <h2 th:text="${tab.title}"></h2>
+                    <div class="actions">
+                        <form method="post" th:action="@{/editor/tabs/{id}/move(id=${tab.id})}">
+                            <button type="submit" name="direction" value="-1" class="secondary-button" title="Выше">↑</button>
+                            <button type="submit" name="direction" value="1" class="secondary-button" title="Ниже">↓</button>
+                        </form>
+                        <form data-confirm="Удалить вкладку и все её блоки?" method="post" th:action="@{/editor/tabs/{id}/delete(id=${tab.id})}">
+                            <button class="danger-button" type="submit">Удалить вкладку</button>
+                        </form>
+                    </div>
+                </div>
+                <form class="editor-form" method="post" th:action="@{/editor/tabs/{id}/save(id=${tab.id})}">
+                    <input name="title" th:value="${tab.title}" required maxlength="100">
+                    <label class="inline-label"><input type="checkbox" name="hidden" value="true" th:checked="${tab.hidden}">Скрыть от посетителей</label>
+                    <button class="secondary-button" type="submit">Сохранить вкладку</button>
+                </form>
+                <div class="block-editor" th:each="block : ${tab.blocks}">
+                    <div class="navigation">
+                        <span class="eyebrow" th:switch="${block.type}">
+                            <span th:case="'TEXT'">ТЕКСТ</span><span th:case="'IMAGE'">ИЗОБРАЖЕНИЕ</span>
+                            <span th:case="'LINK'">ССЫЛКА</span><span th:case="'CARD'">КАРТОЧКА ПРОЕКТА</span>
+                        </span>
+                        <div class="actions">
+                            <form method="post" th:action="@{/editor/tabs/{t}/blocks/{b}/move(t=${tab.id},b=${block.id})}">
+                                <button type="submit" name="direction" value="-1" class="secondary-button">↑</button>
+                                <button type="submit" name="direction" value="1" class="secondary-button">↓</button>
+                            </form>
+                            <form data-confirm="Удалить этот блок?" method="post" th:action="@{/editor/tabs/{t}/blocks/{b}/delete(t=${tab.id},b=${block.id})}">
+                                <button type="submit" class="danger-button">Удалить</button>
+                            </form>
+                        </div>
+                    </div>
+                    <form class="editor-form" method="post" enctype="multipart/form-data" th:action="@{/editor/tabs/{t}/blocks/{b}/save(t=${tab.id},b=${block.id})}">
+                        <label>Заголовок<input name="title" maxlength="150" th:value="${block.title}"></label>
+                        <label th:unless="${block.type == 'LINK'}">Текст / подпись<textarea name="body" rows="3" maxlength="20000" th:text="${block.body}"></textarea></label>
+                        <label th:if="${block.type == 'LINK' or block.type == 'CARD'}">Ссылка<input name="url" type="url" maxlength="2000" th:value="${block.linkUrl}" placeholder="https://example.com"></label>
+                        <div th:if="${block.type == 'IMAGE' or block.type == 'CARD'}">
+                            <img class="image-preview" th:if="${block.imageData != null}" th:src="${block.imageData}" alt="Изображение">
+                            <label>Изображение<input name="image" type="file" accept="image/png,image/jpeg"></label>
+                            <label class="inline-label"><input type="checkbox" name="removeImage" value="true">Удалить изображение</label>
+                        </div>
+                        <button class="button" type="submit">Сохранить блок</button>
+                    </form>
+                </div>
+                <form class="inline-form" method="post" th:action="@{/editor/tabs/{id}/blocks(id=${tab.id})}">
+                    <select name="type">
+                        <option value="TEXT">Текст</option><option value="IMAGE">Изображение</option>
+                        <option value="LINK">Ссылка</option><option value="CARD">Карточка проекта</option>
+                    </select>
+                    <button type="submit" class="secondary-button">Добавить блок</button>
+                </form>
+            </article>
+        </section>
+        <section class="panel editor-section">
+            <h2>Публикация</h2>
+            <p>Публичная версия не изменится, пока вы не опубликуете черновик повторно.</p>
+            <div class="actions">
+                <form method="post" th:action="@{/editor/publish}">
+                    <button type="submit" class="button" th:text="${draft.published} ? 'Обновить публикацию' : 'Опубликовать'"></button>
+                </form>
+                <form th:if="${draft.published}" data-confirm="Снять профиль с публикации? Черновик сохранится." method="post" th:action="@{/editor/unpublish}">
+                    <button type="submit" class="danger-button">Снять с публикации</button>
+                </form>
+            </div>
+        </section>
+    </div>
+</main>
+<script th:src="@{/js/editor.js}" defer></script>
+</body>
+</html>

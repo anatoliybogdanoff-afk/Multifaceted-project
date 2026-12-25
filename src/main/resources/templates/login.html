@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Вход | Personal Space</title>
+    <link rel="stylesheet" th:href="@{/css/space.css}">
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body>
+<main class="shell">
+    <header class="site-header"><a th:href="@{/}">Personal Space</a></header>
+    <section class="panel auth-panel">
+        <p class="eyebrow">ВАШЕ ПРОСТРАНСТВО</p>
+        <h1>Вход</h1>
+        <p class="form-message" th:if="${param.registered}">Аккаунт создан. Теперь войдите.</p>
+        <p class="form-message" th:if="${param.logout}">Вы вышли из аккаунта.</p>
+        <p class="form-message" th:if="${param.reset}">Пароль изменён. Войдите с новым паролем.</p>
+        <p class="form-error" th:if="${param.error}">Неверный логин или пароль.</p>
+        <form class="auth-form" method="post" th:action="@{/login}">
+            <label>Логин
+                <input name="username" required autocomplete="username" placeholder="my-space">
+            </label>
+            <label>Пароль
+                <input name="password" type="password" required autocomplete="current-password">
+            </label>
+            <button type="submit" class="button">Войти</button>
+        </form>
+        <p class="auth-note"><a th:href="@{/forgot-password}">Забыли пароль?</a></p>
+        <p class="auth-note">Нет аккаунта? <a th:href="@{/register}">Зарегистрироваться</a></p>
+    </section>
+</main>
+</body>
+</html>

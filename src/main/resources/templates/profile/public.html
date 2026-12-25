@@ -5,10 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="${profile.displayName} + ' | Personal Space'">Personal Space</title>
     <link rel="stylesheet" th:href="@{/css/space.css}">
+    <link rel="stylesheet" th:href="@{/css/editor.css}">
+    <link rel="stylesheet" th:href="@{/css/public-profile.css}">
 </head>
-<body th:class="${profile.theme.toLowerCase()}" th:style="'--accent:' + ${profile.accentColor}">
-<main class="shell">
-    <header class="site-header"><a th:href="@{/}">Personal Space</a></header>
+<body class="public-page" th:classappend="${profile.theme.toLowerCase()}" th:style="'--accent:' + ${profile.accentColor}">
+<main class="shell public-shell">
+    <header class="site-header public-navigation">
+        <a class="public-brand" th:href="@{/}">Personal Space</a>
+        <a class="back-home" th:href="@{/}">На главную <span aria-hidden="true">↗</span></a>
+    </header>
+    <p th:if="${preview == true}" class="panel block preview-banner">Предпросмотр черновика · <a th:href="@{/editor}">Вернуться в редактор</a></p>
     <section class="panel profile-header">
         <div class="cover">
             <img th:if="${profile.coverData != null}" th:src="${profile.coverData}" alt="Обложка">
@@ -23,23 +29,24 @@
             <p class="description" th:text="${profile.description}">Описание</p>
         </div>
     </section>
-
     <nav class="tabs" aria-label="Разделы профиля">
         <a th:each="tab : ${profile.tabs}"
-           th:href="@{/u/{username}(username=${profile.username},tab=${tab.id})}"
+           th:href="${preview == true} ? @{/editor/preview(tab=${tab.id})} : @{/u/{username}(username=${profile.username},tab=${tab.id})}"
            th:classappend="${tab.id == profile.selectedTabId} ? 'active' : ''"
+           th:attr="aria-current=${tab.id == profile.selectedTabId} ? 'page' : null"
            th:text="${tab.title}">Раздел</a>
     </nav>
     <section class="content">
         <p class="empty" th:if="${profile.blocks.isEmpty()}">В этом разделе пока нет содержимого.</p>
-        <article class="panel block" th:each="block : ${profile.blocks}">
+        <article class="panel block" th:each="block : ${profile.blocks}" th:classappend="${block.type.toLowerCase()}">
             <h2 th:if="${block.title != null and !block.title.isBlank()}" th:text="${block.title}">Заголовок</h2>
             <img class="block-image" th:if="${block.imageData != null}" th:src="${block.imageData}" alt="Изображение">
             <p class="description" th:if="${block.body != null}" th:text="${block.body}">Текст</p>
             <a class="button" th:if="${block.linkUrl != null and (block.linkUrl.startsWith('https://') or block.linkUrl.startsWith('http://'))}"
-               th:href="${block.linkUrl}" target="_blank" rel="noopener noreferrer">Открыть ссылку</a>
+               th:href="${block.linkUrl}" target="_blank" rel="noopener noreferrer">Открыть ссылку ↗</a>
         </article>
     </section>
+    <footer class="public-footer">Создано в <a th:href="@{/}">Personal Space</a></footer>
 </main>
 </body>
 </html>
