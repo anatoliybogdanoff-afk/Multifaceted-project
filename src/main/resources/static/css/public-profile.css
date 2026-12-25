@@ -1,0 +1,31 @@
+/* Only public profile and owner preview. Theme variables still come from space.css. */
+.public-page { min-height: 100vh; background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--accent) 12%, var(--bg)), var(--bg) 580px); }
+.public-shell { max-width: 930px; padding: 22px 24px; }
+.public-navigation { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 0 23px; }
+.public-brand { display: inline-flex; gap: 9px; align-items: center; letter-spacing: -.03em; }
+.public-navigation .back-home { font-weight: 500; font-size: 13px; }
+.public-page .profile-header { border-radius: 24px; box-shadow: 0 12px 42px #1519430b; }
+.public-page .cover { height: clamp(150px, 30vw, 270px); background: linear-gradient(125deg, var(--accent), color-mix(in srgb, var(--accent) 42%, var(--surface))); }
+.public-page .profile-info { padding: 0 clamp(20px,4vw,36px) 29px; }
+.public-page .avatar { width: 118px; height: 118px; margin-top: -59px; border-width: 6px; box-shadow: 0 4px 16px #22224415; }
+.public-page .profile-info h1 { font-size: clamp(27px, 4.5vw, 43px); overflow-wrap: anywhere; }
+.public-page .profile-info .description { color: var(--muted); line-height: 1.7; margin-bottom: 0; }
+.public-page .eyebrow { letter-spacing: .03em; margin-bottom: 8px; }
+.public-page .tabs { gap: 9px; padding: 23px 0 17px; }
+.public-page .tabs a { border-radius: 11px; padding: 10px 19px; font-size: 14px; font-weight: 650; color: var(--text); overflow-wrap: anywhere; max-width: 100%; }
+.public-page .tabs a.active { color: white; background: var(--accent); }
+.public-page .tabs a:not(.active):hover { border-color: var(--accent); }
+.public-page .block { padding: clamp(19px,4vw,29px); overflow-wrap: anywhere; box-shadow: 0 5px 18px #15194307; }
+.public-page .block h2 { font-size: 22px; letter-spacing: -.025em; }
+.public-page .block-image { display: block; margin-bottom: 15px; }
+.public-page .block .description:last-child { margin-bottom: 0; }
+.public-page .button { border-radius: 10px; font-size: 14px; }
+.public-page .preview-banner { margin-bottom: 15px; }
+.public-page a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.public-footer { margin: 28px 0 12px; text-align: center; font-size: 12px; color: var(--muted); }
+.public-footer a { color: var(--text); font-weight: 650; text-decoration: none; }
+@media (max-width: 520px) {
+    .public-shell { padding: 15px; }
+    .public-page .avatar { width: 92px; height: 92px; margin-top: -46px; }
+    .public-page .tabs a { padding: 8px 13px; }
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Создание и публикация персональных профилей.">
+    <title>Personal Space</title>
+    <link rel="stylesheet" href="/css/space.css" th:href="@{/css/space.css}">
+    <link rel="stylesheet" href="/css/landing.css" th:href="@{/css/landing.css}">
+</head>
+<body class="landing-page">
+<div class="landing-background" aria-hidden="true"></div>
+<div class="landing-shell">
+    <header class="landing-header">
+        <a class="brand" href="/" th:href="@{/}">Personal Space</a>
+        <nav class="landing-nav" aria-label="Главная навигация">
+            <a class="nav-about" href="#about">О платформе</a>
+            <a href="/u/demo" th:href="@{/u/demo}">Демо</a>
+            <a class="nav-login" href="/login" th:href="@{/login}">Войти <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="landing-hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <h1 id="hero-title">Создай своё <span>пространство.</span></h1>
+                <p class="hero-description">Персональная страница с фотографиями, проектами, текстами и ссылками. Настрой оформление и опубликуй профиль, когда он будет готов.</p>
+                <div class="hero-actions">
+                    <a class="landing-button primary" href="/register" th:href="@{/register}">Создать пространство <span aria-hidden="true">↗</span></a>
+                    <a class="landing-button secondary" href="/u/demo" th:href="@{/u/demo}">Посмотреть демо</a>
+                </div>
+                <a class="editor-link" href="/editor" th:href="@{/editor}">Уже есть пространство? Открыть редактор <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="hero-visual">
+                <a class="profile-preview" href="/u/demo" th:href="@{/u/demo}" aria-label="Открыть демонстрационное пространство Анастасии">
+                    <img class="preview-cover" src="/images/demo-duck-cover.png" th:src="@{/images/demo-duck-cover.png}" alt="Кряква с утятами на воде" width="1440" height="600">
+                    <div class="preview-body">
+                        <img class="preview-avatar" src="/images/demo-duck-avatar.png" th:src="@{/images/demo-duck-avatar.png}" alt="Аватар с утёнком" width="384" height="384">
+                        <p class="preview-handle">@demo</p>
+                        <h2>Анастасия — энтузиаст</h2>
+                        <p>Учусь, занимаюсь веб-разработкой и люблю утят.</p>
+                        <div class="preview-tabs" aria-hidden="true"><span>Обо мне</span><span>Проекты</span><span>Галерея</span><span>Ссылки</span></div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section class="about-section" id="about" aria-labelledby="about-title">
+            <div class="about-intro">
+                <h2 id="about-title">Возможности платформы</h2>
+            </div>
+            <div class="feature-grid">
+                <article class="feature-card"><h3>Контент</h3><p>Текст, фотографии, ссылки и карточки проектов. Разделение по вкладкам.</p></article>
+                <article class="feature-card"><h3>Оформление</h3><p>Готовые темы, выбор цвета, аватара и обложки.</p></article>
+                <article class="feature-card"><h3>Публикация</h3><p>Черновик, предварительный просмотр и доступ к опубликованному профилю по уникальному адресу.</p></article>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Регистрация | Personal Space</title>
+    <link rel="stylesheet" th:href="@{/css/space.css}">
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body>
+<main class="shell">
+    <header class="site-header"><a th:href="@{/}">Personal Space</a></header>
+    <section class="panel auth-panel">
+        <p class="eyebrow">НОВОЕ ПРОСТРАНСТВО</p>
+        <h1>Регистрация</h1>
+        <p class="form-error" th:if="${error}" th:text="${error}"></p>
+        <form class="auth-form" method="post" th:action="@{/register}">
+            <label>Логин
+                <input name="username" th:value="${username}" required minlength="3" maxlength="40"
+                       autocomplete="username" placeholder="my-space">
+            </label>
+            <label>Электронная почта
+                <input name="email" type="email" th:value="${email}" required maxlength="254"
+                       autocomplete="email" placeholder="you@example.com">
+            </label>
+            <label>Пароль
+                <input name="password" type="password" required minlength="8" maxlength="72"
+                       autocomplete="new-password" placeholder="Не менее 8 символов">
+            </label>
+            <button type="submit" class="button">Создать аккаунт</button>
+        </form>
+        <p class="auth-note">Уже есть аккаунт? <a th:href="@{/login}">Войти</a></p>
+    </section>
+</main>
+</body>
+</html>
